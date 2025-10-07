@@ -29,7 +29,7 @@ model_vida.fit(X_encoded, df["vida_util_estimada_km"])
 cenario_base = X_encoded.mean().to_frame().T
 
 print("#"*80)
-print("🔬 EXPLORADOR DE CENÁRIOS - OTIMIZAÇÃO DE FORMULAÇÃO DE PNEUS")
+print("EXPLORADOR DE CENÁRIOS - OTIMIZAÇÃO DE FORMULAÇÃO DE PNEUS")
 print("#"*80)
 
 # --- 3. FUNÇÃO DE SIMULAÇÃO ---
@@ -45,11 +45,11 @@ def simular_cenario(nome, modificacoes, criterio_sucesso=True):
     cenario = cenario_base.copy()
     
     print(f"\n{'='*80}")
-    print(f"📋 CENÁRIO: {nome}")
+    print(f"CENÁRIO: {nome}")
     print(f"{'='*80}")
     
     # Aplicar modificações
-    print("\n🔧 Modificações aplicadas:")
+    print("\nModificações aplicadas:")
     for feature, fator in modificacoes.items():
         if feature in cenario.columns:
             valor_original = cenario[feature].iloc[0]
@@ -75,29 +75,29 @@ def simular_cenario(nome, modificacoes, criterio_sucesso=True):
     var_vida = ((pred_vida_novo - pred_vida_base) / pred_vida_base) * 100
     
     # Apresentar resultados
-    print(f"\n📊 IMPACTOS PREVISTOS:")
-    print(f"   🌍 Emissão CO2:      {pred_emissao_base:.0f} → {pred_emissao_novo:.0f} kg ({var_emissao:+.2f}%)")
-    print(f"   🔧 Índice Abrasão:   {pred_abrasao_base:.1f} → {pred_abrasao_novo:.1f} ({var_abrasao:+.2f}%)")
-    print(f"   ⚡ Rolling Resist:   {pred_rrc_base:.5f} → {pred_rrc_novo:.5f} ({var_rrc:+.2f}%)")
-    print(f"   🛞 Vida Útil:        {pred_vida_base:.0f} → {pred_vida_novo:.0f} km ({var_vida:+.2f}%)")
+    print(f"\nIMPACTOS PREVISTOS:")
+    print(f"Emissão CO2:      {pred_emissao_base:.0f} → {pred_emissao_novo:.0f} kg ({var_emissao:+.2f}%)")
+    print(f"Índice Abrasão:   {pred_abrasao_base:.1f} → {pred_abrasao_novo:.1f} ({var_abrasao:+.2f}%)")
+    print(f"Rolling Resist:   {pred_rrc_base:.5f} → {pred_rrc_novo:.5f} ({var_rrc:+.2f}%)")
+    print(f"Vida Útil:        {pred_vida_base:.0f} → {pred_vida_novo:.0f} km ({var_vida:+.2f}%)")
     
     # Validação dos critérios (se solicitado)
     if criterio_sucesso:
-        print(f"\n✅ VALIDAÇÃO DOS CRITÉRIOS DE SUCESSO:")
-        print(f"   Redução de CO2: {var_emissao:.2f}% (meta: ≤-10%)")
-        print(f"   Perda de Abrasão: {var_abrasao:.2f}% (limite: ≤+5%)")
+        print(f"\nVALIDAÇÃO DOS CRITÉRIOS DE SUCESSO:")
+        print(f"Redução de CO2: {var_emissao:.2f}% (meta: ≤-10%)")
+        print(f"Perda de Abrasão: {var_abrasao:.2f}% (limite: ≤+5%)")
         
         atende_co2 = var_emissao <= -10
         atende_abrasao = abs(var_abrasao) <= 5
         
         if atende_co2 and atende_abrasao:
-            print(f"   🎯 Status: ✅ VIÁVEL - Atende ambos os critérios!")
+            print(f"Status: VIÁVEL - Atende ambos os critérios!")
             return True
         elif atende_co2:
-            print(f"   ⚠️ Status: RISCO - Atinge CO2, mas perde performance")
+            print(f"Status: RISCO - Atinge CO2, mas perde performance")
             return False
         else:
-            print(f"   ❌ Status: INVIÁVEL - Não atinge redução de CO2")
+            print(f"Status: INVIÁVEL - Não atinge redução de CO2")
             return False
     
     return None
@@ -159,11 +159,11 @@ if 'fonte_energetica_Renovável' in cenario5.columns:
 print(f"\n{'='*80}")
 print(f"📋 CENÁRIO: 5 Energia Renovável + Redução de Insumo")
 print(f"{'='*80}")
-print("\n🔧 Modificações aplicadas:")
-print(f"   • massa_negro_fumo_kg: -25%")
-print(f"   • massa_silica_kg: +18%")
-print(f"   • consumo_energetico_mj: -10%")
-print(f"   • fonte_energetica: → Renovável")
+print("\nModificações aplicadas:")
+print(f"massa_negro_fumo_kg: -25%")
+print(f"massa_silica_kg: +18%")
+print(f"consumo_energetico_mj: -10%")
+print(f"fonte_energetica: → Renovável")
 
 pred_emissao_base = model_emissao.predict(cenario_base)[0]
 pred_emissao_novo = model_emissao.predict(cenario5)[0]
@@ -173,35 +173,15 @@ pred_abrasao_novo = model_abrasao.predict(cenario5)[0]
 var_emissao = ((pred_emissao_novo - pred_emissao_base) / pred_emissao_base) * 100
 var_abrasao = ((pred_abrasao_novo - pred_abrasao_base) / pred_abrasao_base) * 100
 
-print(f"\n📊 IMPACTOS PREVISTOS:")
-print(f"   🌍 Emissão CO2: {pred_emissao_base:.0f} → {pred_emissao_novo:.0f} kg ({var_emissao:+.2f}%)")
-print(f"   🔧 Índice Abrasão: {pred_abrasao_base:.1f} → {pred_abrasao_novo:.1f} ({var_abrasao:+.2f}%)")
+print(f"\nIMPACTOS PREVISTOS:")
+print(f"Emissão CO2: {pred_emissao_base:.0f} → {pred_emissao_novo:.0f} kg ({var_emissao:+.2f}%)")
+print(f"Índice Abrasão: {pred_abrasao_base:.1f} → {pred_abrasao_novo:.1f} ({var_abrasao:+.2f}%)")
 
-print(f"\n✅ VALIDAÇÃO DOS CRITÉRIOS DE SUCESSO:")
-print(f"   Redução de CO2: {var_emissao:.2f}% (meta: ≤-10%)")
-print(f"   Perda de Abrasão: {var_abrasao:.2f}% (limite: ≤+5%)")
+print(f"\nVALIDAÇÃO DOS CRITÉRIOS DE SUCESSO:")
+print(f"Redução de CO2: {var_emissao:.2f}% (meta: ≤-10%)")
+print(f"Perda de Abrasão: {var_abrasao:.2f}% (limite: ≤+5%)")
 
 if var_emissao <= -10 and abs(var_abrasao) <= 5:
-    print(f"   🎯 Status: ✅ VIÁVEL - Atende ambos os critérios!")
+    print(f"Status: ✅ VIÁVEL - Atende ambos os critérios!")
 else:
-    print(f"   ⚠️ Status: Verificar trade-offs")
-
-# --- 6. RESUMO E RECOMENDAÇÕES ---
-print(f"\n{'#'*80}")
-print("📈 RESUMO E RECOMENDAÇÕES")
-print(f"{'#'*80}")
-print("""
-Com base nas simulações:
-
-1. ✅ Reduções de 20% em negro de fumo são INSUFICIENTES para atingir -10% de CO2
-2. ✅ Reduções de 30-35% têm potencial de atingir a meta
-3. ✅ Combinar mudanças no processo (energia, temperatura) amplifica o impacto
-4. ✅ Substituição por borracha natural pode ser mais eficaz que sílica
-5. ⚠️ Trade-off abrasão é crítico - monitorar limite de 5%
-
-PRÓXIMOS PASSOS:
-→ Executar prototipagem física dos cenários 2, 3 ou 4
-→ Validar em testes de laboratório (abrasão, RRC, durabilidade)
-→ Considerar análise de custos (negro de fumo vs. alternativas)
-→ Implementar monitoramento contínuo com novos dados reais
-""")
+    print(f"Status: Verificar trade-offs")
